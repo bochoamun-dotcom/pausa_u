@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pausa U | Bienestar universitario</title>
+<style>
+:root{--navy:#23466b;--blue:#4f8fc5;--sky:#eaf5ff;--lav:#f0edff;--pink:#fff0f3;--ink:#24364b;--muted:#65758a;--white:#fff;--green:#e9f8f1}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.app{max-width:480px;margin:auto;min-height:100vh;background:#fff;box-shadow:0 0 30px #1e3a5f12;padding-bottom:82px}
+header{background:linear-gradient(135deg,#dff0ff,#f1efff);padding:27px 22px 23px;border-radius:0 0 28px 28px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:24px;font-weight:850;color:var(--navy);letter-spacing:-.8px}.brand span{color:#5898cc}.pill{font-size:11px;background:#ffffffb8;color:#426485;padding:7px 11px;border-radius:30px;font-weight:700}
+h1{font-size:25px;line-height:1.2;margin:24px 0 8px;color:#203f60}header p{margin:0;color:#526b85;font-size:14px;line-height:1.5}.hero{margin-top:17px;background:#ffffffb8;border:1px solid #fff;padding:13px 15px;border-radius:17px;display:flex;gap:12px;align-items:center}.hero .emoji{font-size:30px}.hero b{display:block;font-size:13px;color:#315579}.hero small{color:#65758a;font-size:12px}
+main{padding:20px 18px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 12px}.section-head h2{font-size:17px;margin:0;color:#294967}.section-head span{font-size:11px;color:#8090a2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{border:0;text-align:left;border-radius:18px;padding:16px;min-height:130px;cursor:pointer;color:var(--ink);transition:.15s}.tile:active{transform:scale(.98)}.tile .ico{font-size:25px}.tile b{display:block;margin:10px 0 4px;font-size:14px}.tile small{font-size:11px;line-height:1.4;color:#607287}.blue{background:var(--sky)}.purple{background:var(--lav)}.pink{background:var(--pink)}.green{background:var(--green)}
+.quote{margin-top:18px;padding:17px;border-radius:18px;background:#fff8e8;border:1px solid #f7ebd0}.quote small{font-weight:800;color:#9a7942;font-size:10px;letter-spacing:.7px}.quote p{font-size:15px;line-height:1.45;margin:8px 0;color:#665336;font-weight:650}.quote button{border:0;background:transparent;color:#9a7942;font-weight:700;padding:0;cursor:pointer}
+.panel{display:none}.panel.active{display:block}.home.active{display:block}.back{border:0;background:#edf5fc;color:#315779;padding:9px 13px;border-radius:12px;font-weight:700;cursor:pointer;margin-bottom:14px}.panel h2{margin:2px 0 7px;color:#294967;font-size:22px}.intro{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 17px}
+input,textarea{width:100%;padding:12px;border:1px solid #d8e2ec;border-radius:12px;font:inherit;font-size:14px;outline:none;background:#fbfdff;color:var(--ink)}input:focus,textarea:focus{border-color:#6da6d5}label{font-size:12px;font-weight:700;color:#536a81;display:block;margin:12px 0 6px}.primary{border:0;background:#397eb7;color:#fff;padding:12px 16px;border-radius:12px;font-weight:750;cursor:pointer;margin-top:11px;width:100%}.task{display:flex;align-items:center;gap:10px;padding:12px;background:#f5f9fd;border-radius:12px;margin-top:9px;font-size:13px}.task input{width:auto}.task.done span{text-decoration:line-through;color:#93a0ae}.task button{margin-left:auto;border:0;background:transparent;color:#b16b75;cursor:pointer;font-size:17px}
+.breath-circle{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#fff 30%,#d9edff 70%);border:8px solid #b8dcf7;margin:24px auto;display:grid;place-items:center;text-align:center;color:#315779;transition:transform 4s ease}.breath-circle.grow{transform:scale(1.13)}.breath-circle strong{font-size:17px}.breath-circle small{display:block;font-size:11px;margin-top:4px}
+.resource{padding:14px;border-radius:14px;background:#f4f8fc;margin:10px 0}.resource b{font-size:14px}.resource p{font-size:12px;color:#63768b;line-height:1.5;margin:5px 0 0}
+.tip{background:#f5f1ff;padding:15px;border-radius:15px;margin:12px 0;font-size:13px;line-height:1.5;color:#5a4c83}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;justify-content:space-around;background:#ffffffed;backdrop-filter:blur(10px);border-top:1px solid #e8edf3;padding:10px 6px 13px;z-index:5}nav button{border:0;background:transparent;color:#8292a4;font-size:10px;font-weight:700;display:grid;gap:4px;justify-items:center;cursor:pointer}nav button span{font-size:19px}nav button.selected{color:#347db8}
+footer{text-align:center;color:#9aa7b5;font-size:10px;padding:20px 0 8px}
+@media(min-width:600px){body{padding:20px 0}.app{border-radius:26px;overflow:hidden;min-height:calc(100vh - 40px)}nav{bottom:20px;border-radius:0 0 26px 26px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="top"><div class="brand">Pausa <span>U</span> ☁️</div><div class="pill">BIENESTAR UNIVERSITARIO</div></div>
+ <h1>Un momento para ti 💙</h1>
+ <p>Organiza tus actividades, respira y recuerda que tu bienestar también es importante.</p>
+ <div class="hero"><div class="emoji">🌿</div><div><b>Pequeñas pausas, grandes cambios</b><small>Avanza a tu ritmo. No tienes que hacerlo todo hoy.</small></div></div>
+</header>
+<main>
+<section class="home active" id="home">
+ <div class="section-head"><h2>¿Qué necesitas hoy?</h2><span>ELIGE UNA OPCIÓN</span></div>
+ <div class="grid">
+  <button class="tile blue" onclick="show('organizer')"><div class="ico">🗓️</div><b>Mi organizador</b><small>Registra tareas, exámenes y pendientes.</small></button>
+  <button class="tile purple" onclick="show('breath')"><div class="ico">🌬️</div><b>Pausa y respira</b><small>Realiza un ejercicio breve de respiración.</small></button>
+  <button class="tile pink" onclick="show('motivation')"><div class="ico">💗</div><b>Motívate</b><small>Un mensaje positivo para continuar.</small></button>
+  <button class="tile green" onclick="show('resources')"><div class="ico">📚</div><b>Cuida tu bienestar</b><small>Consejos para manejar el estrés académico.</small></button>
+ </div>
+ <div class="quote"><small>RECUERDA 💫</small><p id="quoteText">“Tu salud y tranquilidad también forman parte de tus logros.”</p><button onclick="newQuote()">Ver otra frase ↻</button></div>
+</section>
+<section class="panel" id="organizer">
+ <button class="back" onclick="show('home')">← Volver al inicio</button><h2>Mi organizador 🗓️</h2><p class="intro">Anota tus actividades para tener una semana más ordenada. Tus tareas se mantienen mientras esta página siga abierta.</p>
+ <label for="taskName">¿Qué actividad tienes pendiente?</label><input id="taskName" placeholder="Ej. Estudiar para el examen de Enfermería">
+ <label for="taskDate">Fecha</label><input id="taskDate" type="date">
+ <button class="primary" onclick="addTask()">＋ Agregar actividad</button>
+ <div class="section-head" style="margin-top:22px"><h2>Mis pendientes</h2><span id="taskCount">0 actividades</span></div><div id="taskList"><p class="intro">Aún no agregas actividades. ¡Empieza con una! ✨</p></div>
+</section>
+<section class="panel" id="breath">
+ <button class="back" onclick="show('home')">← Volver al inicio</button><h2>Pausa y respira 🌬️</h2><p class="intro">Regálate un momento de tranquilidad. Siéntate cómodamente y sigue el ritmo del círculo.</p>
+ <div class="breath-circle" id="breathCircle"><div><strong id="breathWord">Preparada</strong><small id="breathSub">Presiona comenzar</small></div></div>
+ <button class="primary" id="breathBtn" onclick="toggleBreath()">Comenzar ejercicio</button>
+ <div class="tip">💡 <b>Consejo:</b> Inhala suavemente, sin forzar la respiración. Si te sientes incómoda, detente y respira normalmente.</div>
+</section>
+<section class="panel" id="motivation">
+ <button class="back" onclick="show('home')">← Volver al inicio</button><h2>Un mensaje para ti 💗</h2><p class="intro">A veces necesitamos recordar que estamos haciendo lo mejor que podemos.</p>
+ <div class="quote" style="margin-top:8px"><small>PARA HOY</small><p id="bigQuote" style="font-size:19px">“No tienes que ser perfecta, solo seguir avanzando paso a paso.”</p><button onclick="newQuote(true)">Otra frase ↻</button></div>
+ <div class="tip">🌷 Descansa cuando lo necesites. Pedir apoyo también es una forma de cuidarte.</div>
+</section>
+<section class="panel" id="resources">
+ <button class="back" onclick="show('home')">← Volver al inicio</button><h2>Cuida tu bienestar 📚</h2><p class="intro">Recomendaciones sencillas que puedes aplicar durante tu vida universitaria.</p>
+ <div class="resource"><b>1. Organiza tu tiempo</b><p>Divide las tareas grandes en actividades pequeñas y establece prioridades realistas.</p></div>
+ <div class="resource"><b>2. Realiza pausas activas</b><p>Levántate, estira el cuerpo y descansa la vista después de estudiar durante un tiempo prolongado.</p></div>
+ <div class="resource"><b>3. Cuida tu descanso</b><p>Procura mantener horarios de sueño y evita estudiar sin pausas durante muchas horas.</p></div>
+ <div class="resource"><b>4. Busca apoyo</b><p>Comparte lo que sientes con alguien de confianza o solicita orientación profesional si el estrés te sobrepasa.</p></div>
+ <div class="resource"><b>5. Mantén hábitos saludables</b><p>Aliméntate de manera equilibrada, hidrátate y realiza actividad física según tus posibilidades.</p></div>
+</section>
+<footer>PAUSA U · Proyecto de bienestar para estudiantes universitarios</footer>
+</main>
+<nav>
+ <button class="selected" data-tab="home" onclick="show('home')"><span>🏠</span>Inicio</button>
+ <button data-tab="organizer" onclick="show('organizer')"><span>🗓️</span>Organizador</button>
+ <button data-tab="breath" onclick="show('breath')"><span>🌬️</span>Respira</button>
+ <button data-tab="resources" onclick="show('resources')"><span>📚</span>Consejos</button>
+</nav>
+</div>
+<script>
+const quotes=[
+'“Tu salud y tranquilidad también forman parte de tus logros.”',
+'“No tienes que ser perfecta, solo seguir avanzando paso a paso.”',
+'“Descansar no es perder el tiempo: también es parte del progreso.”',
+'“Un pequeño avance cada día puede llevarte muy lejos.”',
+'“Cree en tu esfuerzo. Todo aprendizaje toma su tiempo.”'
+];
+function show(id){
+ document.querySelectorAll('.home,.panel').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('selected',b.dataset.tab===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function newQuote(big=false){const q=quotes[Math.floor(Math.random()*quotes.length)];document.getElementById('quoteText').textContent=q;document.getElementById('bigQuote').textContent=q;}
+let tasks=[];
+function renderTasks(){
+ const list=document.getElementById('taskList');document.getElementById('taskCount').textContent=tasks.length+' actividades';
+ if(!tasks.length){list.innerHTML='<p class="intro">Aún no agregas actividades. ¡Empieza con una! ✨</p>';return;}
+ list.innerHTML='';
+ tasks.forEach((t,i)=>{const row=document.createElement('div');row.className='task'+(t.done?' done':'');
+ const check=document.createElement('input');check.type='checkbox';check.checked=t.done;check.onchange=()=>{t.done=check.checked;renderTasks()};
+ const span=document.createElement('span');span.textContent=t.name+(t.date?' · '+t.date:'');
+ const del=document.createElement('button');del.textContent='×';del.setAttribute('aria-label','Eliminar actividad');del.onclick=()=>{tasks.splice(i,1);renderTasks()};
+ row.append(check,span,del);list.append(row);});
+}
+function addTask(){const name=document.getElementById('taskName').value.trim();const date=document.getElementById('taskDate').value;if(!name){alert('Escribe primero tu actividad.');return;}tasks.push({name,date,done:false});document.getElementById('taskName').value='';document.getElementById('taskDate').value='';renderTasks();}
+let breathing=false,breathTimer=null,phase=0;const phases=[['Inhala','Suavemente'],['Exhala','Lentamente']];
+function toggleBreath(){
+ const btn=document.getElementById('breathBtn'),circle=document.getElementById('breathCircle');
+ if(breathing){breathing=false;clearInterval(breathTimer);btn.textContent='Comenzar ejercicio';document.getElementById('breathWord').textContent='Pausa';document.getElementById('breathSub').textContent='Cuando quieras, vuelve a comenzar';circle.classList.remove('grow');return;}
+ breathing=true;phase=0;btn.textContent='Detener ejercicio';
+ const step=()=>{const p=phases[phase%2];document.getElementById('breathWord').textContent=p[0];document.getElementById('breathSub').textContent=p[1];circle.classList.toggle('grow',phase%2===0);phase++;};
+ step();breathTimer=setInterval(step,4000);
+}
+</script>
+</body>
+</html>
